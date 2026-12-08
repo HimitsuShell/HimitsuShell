@@ -10,14 +10,29 @@
 **README:** [English](README.md) | [中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md)
 
 # HimitsuShell
-Shell scripts invisible even to kernel tracing.
-  
 Converts shell scripts into single static binaries with an embedded interpreter, llvm-based obfuscation, and anti-debug protections (shc alternative).
 
 [HackTricks: Static embedded-shell execution](https://book.hacktricks.wiki/en/generic-methodologies-and-resources/basic-forensic-methodology/anti-forensic-techniques.html#static-embedded-shell-execution)
 
-<img src="assets/features_obfuscation.png" width="200"><br>
-<sub><b>Block Flow Graph (Ghidra)</b></sub>
+<img src="assets/features_obfuscation.png" width="180"><br>
+<sub><b>Advanced Obfuscation Techniques (Block Flow Graph - Ghidra)</b></sub>  
+<sub>Features instruction substitution, control flow flattening, basic block splitting, function annotations, and bogus control flow.</sub>
+
+<img src="assets/features_os.png" width="180"><br>
+<sub><b>OS-Level Logging & Hooking Protection</b></sub>  
+<sub>Executes shell scripts using its own embedded shell interpreter instead of the system shell (e.g., `/bin/bash`). Shell scripts are not exposed even by OS-level logging and hooking (`auditd`, `bpftrace`).</sub>
+
+<img src="assets/features_encryption.png" width="180"><br>
+<sub><b>String & Constant Encryption</b></sub>  
+<sub>All strings and constants in the binary are encrypted, making static analysis more difficult (e.g., `IDA`, `Ghidra`).</sub>
+
+<img src="assets/features_debugger.png" width="180"><br>
+<sub><b>Debugger Detection</b></sub>  
+<sub>Continuously detects debuggers during execution, making dynamic analysis more difficult (e.g., `gdb`, `ptrace`, `strace`).</sub>
+
+<img src="assets/features_license.png" width="180"><br>
+<sub><b>Expiration Date Verification</b></sub>  
+<sub>Automatically blocks shell script execution after the expiration date.</sub>
 
 ## Usage
 ```shell
@@ -66,22 +81,6 @@ docker cp himitsu_core:/var/work/safeLauncher .
 - **CPU:** x86_64 (Intel/AMD), 2.5 GHz or higher *(6 cores / 12 threads recommended)*
 - **Memory:** 16 GB RAM
 - **Storage:** 10 GB available space (SSD/NVMe)
-
-## Features
-- **OS-Level Logging & Hooking Protection**  
-  Executes shell scripts using its own embedded shell interpreter instead of the system shell (e.g., `/bin/bash`). Shell scripts are not exposed even by OS-level logging and hooking (`auditd`, `bpftrace`).
-
-- **String & Constant Encryption**  
-  All strings and constants in the binary are encrypted, making static analysis more difficult (e.g., `IDA`, `Ghidra`).
-
-- **Debugger Detection**  
-  Continuously detects debuggers during execution, making dynamic analysis more difficult (e.g., `gdb`, `ptrace`, `strace`).
-
-- **Advanced Obfuscation Techniques**  
-  Features instruction substitution, control flow flattening, basic block splitting, function annotations, and bogus control flow.
-
-- **Expiration Date Verification**  
-  Automatically blocks shell script execution after the expiration date.
 
 ## Research & Security Analysis
 #### Why not shc, ssc, etc.?
